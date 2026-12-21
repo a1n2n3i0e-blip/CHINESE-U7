@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>康軒六上第七課《大小剛好的鞋子》文字特務解密行動</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 基礎字體與特務暗黑風格背景 */
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.10) 0%, transparent 40%),
+        linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.96)),
+        repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.04) 0px, rgba(148, 163, 184, 0.04) 1px, transparent 1px, transparent 36px),
+        repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.04) 0px, rgba(148, 163, 184, 0.04) 1px, transparent 1px, transparent 36px);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 霓虹發光與卡片質感 */
+    .cyber-card {
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .glow-amber {
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    /* 遊戲按鈕動態效果 */
+    .btn-agent {
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-agent:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* 易錯筆畫紅字閃爍動畫 */
+    @keyframes pitfallFlash {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); border-color: #ef4444; }
+      50% { box-shadow: 0 0 18px 2px rgba(239, 68, 68, 0.45); border-color: #fca5a5; }
+    }
+    .pitfall-flash {
+      animation: pitfallFlash 1.4s ease-in-out infinite;
+    }
+
+    /* BOSS 受擊震動動畫 */
+    @keyframes bossHit {
+      0% { transform: translateX(0); filter: brightness(1); }
+      20% { transform: translateX(-10px) rotate(-2deg); filter: brightness(1.8) saturate(2); }
+      40% { transform: translateX(10px) rotate(2deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+      100% { transform: translateX(0); filter: brightness(1); }
+    }
+    .boss-hit {
+      animation: bossHit 0.45s ease;
+    }
+
+    /* 答錯輕微晃動 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease;
+    }
+
+    /* 檔案抓蟲文字點擊樣式 */
+    .bug-char {
+      display: inline-block;
+      min-width: 1.5em;
+      text-align: center;
+      padding: 2px 3px;
+      margin: 2px 1px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+      user-select: none;
+    }
+    .bug-char:hover {
+      background-color: rgba(6, 182, 212, 0.25);
+      color: #67e8f9;
+    }
+    /* 學生圈出的錯字：醒目紅色圓圈 */
+    .bug-char.circled {
+      border: 3px solid #f43f5e;
+      border-radius: 9999px;
+      background-color: rgba(244, 63, 94, 0.22);
+      color: #fecdd3;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
+      transform: scale(1.06);
+    }
+    .bug-char.fixed {
+      background-color: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      font-weight: 700;
+      border-bottom: 2px solid #10b981;
+    }
+    .bug-char.missed {
+      background-color: rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      font-weight: 900;
+      border: 2px dashed #f59e0b;
+      border-radius: 9999px;
+    }
+
+    /* 手寫板：禁止觸控捲動，確保平板/手機書寫流暢 */
+    .handwriting-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- 全域提示訊息 Toast -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[92%] max-w-md"></div>
+
+  <!-- 主容器 -->
+  <div class="max-w-4xl mx-auto px-4 py-5 sm:py-8 min-h-screen flex flex-col">
+
+    <!-- 頂部特務系統列 -->
+    <header class="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-700/70">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg glow-cyan shrink-0">
+          <!-- 特務徽章 SVG -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l2 2 3.5-4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-cyan-400 font-bold">AGENT MISSION // GRADE 6</p>
+          <h1 id="app-title-header" class="text-base sm:text-xl font-extrabold text-white tracking-tight">康軒六上第七課《大小剛好的鞋子》文字特務解密行動</h1>
+        </div>
+      </div>
+
+      <!-- 狀態列：登入後顯示特務代號與計時器 -->
+      <div id="header-status" class="hidden items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <span id="header-agent-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-semibold"></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-amber-500/30 text-amber-300 font-mono font-bold">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="global-timer">00:00</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- ==================== 1. 特務報到頁 (Login) ==================== -->
+    <section id="view-login" class="flex-1 flex flex-col justify-center">
+      <div class="cyber-card rounded-2xl p-6 sm:p-8 max-w-xl mx-auto w-full relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-wider mb-2">機密任務簡報</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">特務報到處</h2>
+          </div>
+          <!-- 低調的老師設定按鈕 -->
+          <button id="btn-open-teacher-settings" type="button" class="btn-agent px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/80 text-slate-300 text-xs font-semibold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+            老師設定
+          </button>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          特務你好！總部偵測到第七課《大小剛好的鞋子》的語言資料庫遭到干擾。請依序破解 <strong class="text-cyan-300">5 道加密關卡</strong>、收集 5 把金鑰，並完成錯題清零特訓，即可上傳戰果領取特務勳章！
+        </p>
+
+        <form id="login-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-class" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">班級</label>
+              <input id="input-class" type="text" value="601" placeholder="例如：601" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 outline-none text-white font-semibold text-base" />
+            </div>
+            <div>
+              <label for="input-seat" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">座號</label>
+              <select id="input-seat" required
+                class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 outline-none text-white font-semibold text-base">
+                <option value="">請選擇座號</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="input-name" class="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">特務姓名</label>
+            <input id="input-name" type="text" placeholder="請輸入你的真實姓名" required maxlength="12"
+              class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 outline-none text-white font-semibold text-base" />
+          </div>
+
+          <div id="cloud-status-pill" class="text-xs px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-700 text-slate-400 flex items-center justify-between">
+            <span>雲端回傳狀態：</span>
+            <span id="cloud-status-text" class="font-bold text-amber-400">尚未設定（完成後可截圖交作業）</span>
+          </div>
+
+          <button type="submit" class="btn-agent w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-lg tracking-wider shadow-lg glow-cyan flex items-center justify-center gap-2 mt-2">
+            <span>接受任務・啟動解密</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 任務總部地圖 (Mission Map) ==================== -->
+    <section id="view-map" class="hidden flex-1 flex-col">
+      <!-- 總部進度條 -->
+      <div class="cyber-card rounded-2xl p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-black text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+            任務總部作戰地圖
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">破解全部 5 道關卡收集金鑰，解鎖最終寶箱與成績認證。</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="px-4 py-2 rounded-xl bg-slate-900/90 border border-amber-500/40 flex items-center gap-2">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.65 10A5.99 5.99 0 007 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 005.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            <span class="text-sm font-bold text-slate-300">金鑰：</span>
+            <span id="map-keys-count" class="text-lg font-black text-amber-400 font-mono">0 / 5</span>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 flex items-center gap-2">
+            <span class="text-sm font-bold text-slate-300">目前總分：</span>
+            <span id="map-total-score" class="text-lg font-black text-cyan-300 font-mono">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五大關卡卡片網格 -->
+      <div id="map-stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+
+      <!-- 最終解鎖區（全部通關後亮起） -->
+      <div id="map-final-box" class="cyber-card rounded-2xl p-5 border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 opacity-60">
+        <div class="flex items-center gap-4">
+          <div id="final-box-icon" class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-400 shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-white text-lg">最終寶箱：特訓室與結算認證</h3>
+            <p id="final-box-desc" class="text-sm text-slate-400">請先收集全部 5 把金鑰以解鎖最終結算。</p>
+          </div>
+        </div>
+        <button id="btn-enter-final" type="button" disabled
+          class="btn-agent w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-700 text-slate-400 font-bold cursor-not-allowed">
+          尚未解鎖
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 關卡作戰介面 (Stage View) ==================== -->
+    <section id="view-stage" class="hidden flex-1 flex-col">
+      <!-- 關卡頂部 HUD -->
+      <div class="cyber-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="btn-back-to-map" type="button" class="btn-agent p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200" title="返回地圖">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="stage-hud-tag" class="text-xs font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">STAGE 1</span>
+              <h2 id="stage-hud-title" class="text-base sm:text-lg font-black text-white">生字解碼室</h2>
+            </div>
+            <p id="stage-hud-progress" class="text-xs text-slate-400 mt-0.5">進度：1 / 5</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- 連擊 Combo -->
+          <div id="stage-combo-badge" class="hidden px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-black tracking-wide">
+            COMBO x<span id="stage-combo-num">0</span>
+          </div>
+          <!-- 愛心血量 -->
+          <div id="stage-hearts" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700" aria-label="剩餘愛心">
+            <!-- JS 渲染愛心 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 關卡動態內容區 -->
+      <div id="stage-body" class="cyber-card rounded-2xl p-5 sm:p-7 flex-1 flex flex-col justify-between">
+        <!-- 由各關卡函式動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. 特務特訓室 (錯題清零) ==================== -->
+    <section id="view-remedial" class="hidden flex-1 flex-col">
+      <div class="cyber-card rounded-2xl p-6 sm:p-8 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-700">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-bold mb-1">錯題清零機制</span>
+              <h2 class="text-2xl font-black text-white">特務特訓室</h2>
+            </div>
+            <span id="remedial-counter" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-rose-500/40 text-rose-300 font-mono font-bold text-sm">剩餘 0 題</span>
+          </div>
+          <p class="text-slate-300 text-sm mb-6">特務！系統記錄了你剛剛答錯的題目，請全部重新破解答對，才能領取最終通關證書！</p>
+
+          <div id="remedial-question-area" class="space-y-5">
+            <!-- JS 動態渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 結算報告與雲端回傳 (Report) ==================== -->
+    <section id="view-report" class="hidden flex-1 flex-col gap-5">
+      <!-- 截圖交作業專用卡 -->
+      <div id="screenshot-card" class="cyber-card rounded-2xl p-6 sm:p-8 border-2 border-cyan-400/60 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-700/80">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider mb-2">截圖交作業專用卡・MISSION CLEARED</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white" id="report-rank-title">S 級傳奇文字特務</h2>
+            <p class="text-sm text-cyan-300 font-semibold mt-1" id="report-student-info">601 01號 王小明</p>
+          </div>
+          <div class="flex items-center gap-4 bg-slate-900/90 px-5 py-3.5 rounded-2xl border border-slate-700">
+            <div class="text-center">
+              <div class="text-xs text-slate-400 font-bold">總分</div>
+              <div class="text-3xl sm:text-4xl font-black text-cyan-400 font-mono" id="report-total-score">100</div>
+            </div>
+            <div class="h-10 w-px bg-slate-700"></div>
+            <div class="text-center">
+              <div class="text-xs text-slate-400 font-bold">星等</div>
+              <div id="report-stars" class="text-2xl text-amber-400 tracking-widest">★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 五大題型能力長條圖 -->
+        <div class="mt-6">
+          <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">五大能力診斷分析（每關滿分 20 分）</h3>
+          <div id="report-bars" class="space-y-3">
+            <!-- JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 耗時與錯題摘要 -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 font-bold mb-1">任務數據</div>
+            <div class="text-sm text-slate-200 space-y-1">
+              <div>作答耗時：<span id="report-duration" class="font-mono font-bold text-amber-300">00:00</span></div>
+              <div>完成時間：<span id="report-timestamp" class="font-mono text-slate-300 text-xs"></span></div>
+              <div>驗證碼：<span id="report-verify-code" class="font-mono font-bold text-cyan-300"></span></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 font-bold mb-1">錯題紀錄（已於特訓室清零）</div>
+            <div id="report-wrong-list" class="text-xs text-rose-300 leading-relaxed max-h-24 overflow-y-auto">
+              太強了！全對零失誤！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雲端回傳與操作按鈕列 -->
+      <div class="cyber-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-sm text-slate-300" id="upload-hint-text">
+          點擊右側按鈕，將本次複習成績與錯題分析傳回老師的雲端試算表。
+        </div>
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <button id="btn-upload-cloud" type="button"
+            class="btn-agent flex-1 sm:flex-none px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-base shadow-lg flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <span>上傳成績給老師</span>
+          </button>
+          <button id="btn-restart-game" type="button"
+            class="btn-agent px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm">
+            再挑戰一次
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== 彈窗：愛心歸零・情報支援復活 ==================== -->
+  <div id="modal-revive" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cyber-card rounded-2xl p-6 max-w-md w-full border-amber-500/50 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <h3 class="text-xl font-black text-white mb-2">愛心歸零！啟動情報支援</h3>
+      <p class="text-sm text-slate-300 mb-4">別氣餒，特務總部已空投緊急補給！先看看提示，恢復 3 顆愛心後繼續作戰：</p>
+      <div id="revive-tip-box" class="p-3.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-cyan-200 text-sm font-semibold mb-5">
+        仔細觀察題目關鍵字，放慢速度再試一次！
+      </div>
+      <button id="btn-confirm-revive" type="button" class="btn-agent w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base">
+        接收補給・恢復 3 顆愛心
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗：老師設定 (Google Apps Script) ==================== -->
+  <div id="modal-teacher" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="cyber-card rounded-2xl p-6 max-w-lg w-full border-amber-500/40 my-auto">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-700">
+        <h3 class="text-lg font-black text-white flex items-center gap-2">
+          <span class="text-amber-400">⚙</span> 老師專屬設定（雲端收成績）
+        </h3>
+        <button id="btn-close-teacher" type="button" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label for="input-gas-url" class="block text-xs font-bold text-slate-300 mb-1.5">Google Apps Script 網頁應用程式網址 (API URL)</label>
+          <input id="input-gas-url" type="url" placeholder="https://script.google.com/macros/s/....../exec"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 focus:border-cyan-400 outline-none text-white text-xs font-mono" />
+          <p class="text-xs text-slate-400 mt-1.5">設定後將儲存在此瀏覽器；也可點下方「複製專屬分享連結」貼到 Google Classroom，學生點開就會自動帶入網址。</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-save-gas" type="button" class="btn-agent px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs">儲存設定</button>
+          <button id="btn-copy-share-link" type="button" class="btn-agent px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold text-xs">複製學生專屬連結 (?api=...)</button>
+        </div>
+
+        <!-- 內建 GAS 程式碼一鍵複製區 -->
+        <div class="pt-3 border-t border-slate-700">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-300">Google 試算表接收腳本 (Apps Script)</span>
+            <button id="btn-copy-gas-code" type="button" class="btn-agent px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-cyan-300 text-xs font-bold">一鍵複製程式碼</button>
+          </div>
+          <pre id="gas-code-preview" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-emerald-300 font-mono overflow-x-auto max-h-40 select-all">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["提交時間","班級","座號","姓名","總分","星等","耗時(秒)","生字","字音字形","改錯","選擇","句子","錯題紀錄"]);
+  }
+  sheet.appendRow([
+    new Date().toLocaleString("zh-TW"),
+    data.className, data.seatNo, data.studentName,
+    data.totalScore, data.stars, data.durationSec,
+    data.scores.s1, data.scores.s2, data.scores.s3, data.scores.s4, data.scores.s5,
+    (data.wrongItems || []).join("；")
+  ]);
+  return ContentService.createTextOutput("OK");
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 遊戲核心程式與題庫 ==================== -->
+  <script>
+    // 已綁定老師的 Google Apps Script 雲端接收網址
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwvl59ZccKwVQx7WuyTW0L5N8fx4qcaBHj-tgMPczhJp8gQf6z4y_uvnvb6SlWSUxpX/exec";
+
+    // =========================================================================
+    // 【康軒六上第七課《大小剛好的鞋子》 題庫資料區】
+    // 依據康軒 115 學年六上第七課課文、生字表、詞語解釋、延伸成語與句型總表編製
+    // ※ 第一、二、三關目標字完全獨立不重複，擴大複習覆蓋率
+    // =========================================================================
+    const LESSON_DATA = {
+      title: "康軒六上第七課《大小剛好的鞋子》文字特務解密行動",
+
+      // 第一關：生字解碼室（5題，每題 4 分，滿分 20 分）
+      // 獨立字庫：踝、絨、濺、襬、嗤
+      stage1: [
+        {
+          id: "s1-1",
+          char: "踝",
+          zhuyin: "ㄏㄨㄞˊ",
+          wordHint: "腳（　）",
+          meaning: "小腿與腳掌間，腳骨兩旁凸起的部位。",
+          example: "在緬甸，無論男女，他們的正式服裝都是長到腳（　）的紗籠。",
+          pitfall: "易錯筆畫提醒：左邊是「足（足字旁）」，右邊是「果」，不要誤寫成「裸（衤部）」或「顆」！"
+        },
+        {
+          id: "s1-2",
+          char: "絨",
+          zhuyin: "ㄖㄨㄥˊ",
+          wordHint: "呢（　）",
+          meaning: "用獸毛或人造毛等製成的毛織品。",
+          example: "緬甸人的正式服裝會配上紅色呢（　）面的牛皮拖鞋。",
+          pitfall: "易錯筆畫提醒：左邊是「糹（糸部）」，右邊是「戎（戈＋十）」，不要漏掉右上方的一點或寫成「戒」！"
+        },
+        {
+          id: "s1-3",
+          char: "濺",
+          zhuyin: "ㄐㄧㄢˋ",
+          wordHint: "（　）起",
+          meaning: "液體受衝擊而向四面飛射。",
+          example: "要是拖鞋比腳大，每走一步就會（　）起地上的雨水。",
+          pitfall: "易錯筆畫提醒：左邊是「氵（三點水）」，右邊是「賤（貝＋戔）」，注意右邊「戔」是兩個「戈」疊在一起！"
+        },
+        {
+          id: "s1-4",
+          char: "襬",
+          zhuyin: "ㄅㄞˇ",
+          wordHint: "下（　）",
+          meaning: "上衣、長袍和裙子等的下緣部分。",
+          example: "騎車時要小心，千萬別讓衣服的下（　）捲到車輪裡。",
+          pitfall: "易錯筆畫提醒：左邊是「衤（衣字旁，兩點）」，不是「扌（提手旁）」喔！衣裙邊緣用衣部「襬」，擺放動作才用手部「擺」。"
+        },
+        {
+          id: "s1-5",
+          char: "嗤",
+          zhuyin: "ㄔ",
+          wordHint: "（　）之以鼻",
+          meaning: "從鼻子裡發出冷笑，表示不屑或鄙視。",
+          example: "當他對別人（　）之以鼻的當下，顯現出的或許正是自己欠缺常識的一面。",
+          pitfall: "易錯筆畫提醒：左邊是「口」，右邊是「蚩（上面是『屮』加一橫，下面是『虫』）」，不要寫成「齒」！"
+        }
+      ],
+
+      // 第二關：聲形快打陣（6題，滿分 20 分）
+      // 獨立字庫：著、恣、甸、仰、弄、屑（完全不與第一、三關重複）
+      stage2: [
+        {
+          id: "s2-1",
+          type: "多音字",
+          prompt: "課文「怎麼還讓腳跟『著』地呢？」的「著」讀音是？",
+          speechText: "腳跟著地",
+          left: { label: "ㄓㄨㄛˊ", correct: true },
+          right: { label: "ㄓㄠˊ", correct: false },
+          compare: "【ㄓㄨㄛˊ】接觸、落地（著地、著陸、穿著） ｜ 【ㄓㄠˊ】感受、燃燒（著涼、著急、著火）"
+        },
+        {
+          id: "s2-2",
+          type: "字音辨析",
+          prompt: "「恣意批判」與延伸成語「恣心所欲」的「恣」讀音是？",
+          speechText: "恣意批判",
+          left: { label: "ㄗ", correct: false },
+          right: { label: "ㄗˋ", correct: true },
+          compare: "【恣 ㄗˋ】放任而不加以約束（恣意、恣心所欲） ｜ 注意不要誤讀成一聲「ㄗ（姿）」！"
+        },
+        {
+          id: "s2-3",
+          type: "字音辨析",
+          prompt: "位於亞洲東南部的國名「緬甸」，其中「甸」的讀音是？",
+          speechText: "緬甸",
+          left: { label: "ㄉㄧㄢˋ", correct: true },
+          right: { label: "ㄊㄧㄢˊ", correct: false },
+          compare: "【甸 ㄉㄧㄢˋ】緬甸、沉甸甸 ｜ 注意裡面雖然有「田」，但讀音是「ㄉㄧㄢˋ」喔！"
+        },
+        {
+          id: "s2-4",
+          type: "形近字",
+          prompt: "比喻看別人臉色行事、不能自主：「（　）人鼻息」應填入？",
+          speechText: "仰人鼻息",
+          left: { label: "抑", correct: false },
+          right: { label: "仰", correct: true },
+          compare: "【仰】亻部，抬頭、依賴（仰光、仰人鼻息） ｜ 【抑】扌部，壓制、向下按（壓抑、抑制）"
+        },
+        {
+          id: "s2-5",
+          type: "多音字",
+          prompt: "延伸成語「弄巧成拙」的「弄」讀音是？",
+          speechText: "弄巧成拙",
+          left: { label: "ㄋㄨㄥˋ", correct: true },
+          right: { label: "ㄌㄨㄥˋ", correct: false },
+          compare: "【ㄋㄨㄥˋ】做、玩耍、賣弄（弄巧成拙、弄溼） ｜ 【ㄌㄨㄥˋ】小巷（巷弄、弄堂）"
+        },
+        {
+          id: "s2-6",
+          type: "字音辨析",
+          prompt: "課文「聽到他人不『屑』的說」中，「屑」的正確讀音是？",
+          speechText: "不屑",
+          left: { label: "ㄒㄧㄠ", correct: false },
+          right: { label: "ㄒㄧㄝˋ", correct: true },
+          compare: "【屑 ㄒㄧㄝˋ】輕視而不加以注意（不屑）、碎末（木屑） ｜ 【肖 ㄒㄧㄠˋ】相似（維妙維肖）"
+        }
+      ],
+
+      // 第三關：檔案抓蟲去（4題，共6個錯字，滿分 20 分）
+      // 獨立字庫：徑、乏、謹、皆、恰、批（完全不與第一、二關重複）
+      stage3: [
+        {
+          id: "s3-1",
+          text: "他總是用既有的想法看待事情，甚至隨意議論別人的行經。",
+          hint: "提示：注意句子後半段形容「行為、舉動」的語詞！",
+          typos: [
+            { wrong: "經", correct: "徑", note: "「行徑」指行為、舉動，是「彳（雙人旁）」的「徑」，不是「糸部」的「經」。" }
+          ]
+        },
+        {
+          id: "s3-2",
+          text: "這家商店的地點偏僻，雖然舉辦折扣活動，商品還是芝人問津。",
+          hint: "提示：注意最後一個四字成語，意思是「沒有人洽詢或探問」！",
+          typos: [
+            { wrong: "芝", correct: "乏", note: "「乏人問津」指沒有人洽詢或探問，「乏」是缺少的意思，不是「芝（艸部）」。" }
+          ]
+        },
+        {
+          id: "s3-3",
+          text: "從那一刻起，我學會尊重並勤記在地生活的智慧，明白常識不一定放之四海而楷準。",
+          hint: "提示：這句有 2 個錯字，分別在「恭謹牢記」與「放之四海而＿＿準」中！",
+          typos: [
+            { wrong: "勤", correct: "謹", note: "「謹記」指恭謹牢記，是「言部」的「謹」，不是勤勞的「勤」。" },
+            { wrong: "楷", correct: "皆", note: "「放之四海而皆準」的「皆」表示全部、都，不要誤寫成「楷（木部）」。" }
+          ]
+        },
+        {
+          id: "s3-4",
+          text: "在埃及看到的現象與過去的經驗治好相反，讓我不再輕易比判不同的文化。",
+          hint: "提示：這句有 2 個錯字，分別在「剛好相反」與「評論判斷」這兩個語詞裡！",
+          typos: [
+            { wrong: "治", correct: "恰", note: "「恰好／恰恰」指剛好、恰巧，是「忄（豎心旁）」的「恰」，不是「氵」的「治」。" },
+            { wrong: "比", correct: "批", note: "「批判」指評論判斷，是「扌（提手旁）」的「批」，不是比較的「比」。" }
+          ]
+        }
+      ],
+
+      // 第四關：機智解密關（5題，全部為《大小剛好的鞋子》課文文意理解題，每題 4 分，滿分 20 分）
+      stage4: [
+        {
+          id: "s4-1",
+          category: "文意理解・細節推論",
+          question: "在《大小剛好的鞋子》一課中，為什麼緬甸人喜歡買小一號、讓腳跟露在外面的拖鞋？",
+          hint: "回想當地朋友向作者解釋緬甸「氣候」與「服裝」之間的關係。",
+          explanation: "老師解題小卡：緬甸雨季長達半年以上，如果拖鞋比腳大，走路時鞋跟會濺起雨水，把長到腳踝的紗籠下襬弄得溼答答，這是當地實用的生活智慧。",
+          options: [
+            { text: "因為緬甸雨季長，拖鞋若比腳大，每走一步會濺起雨水弄溼紗籠下襬。", correct: true },
+            { text: "因為緬甸天氣炎熱，把腳跟露在外面貼近地面可以讓雙腳更快散熱。", correct: false },
+            { text: "因為小一號的牛皮拖鞋價格比較便宜，也能減少鞋底磨損的速度。", correct: false },
+            { text: "因為緬甸人平常很少穿拖鞋，對鞋子的大小與舒適度並不講究。", correct: false }
+          ]
+        },
+        {
+          id: "s4-2",
+          category: "文意理解・因果分析",
+          question: "作者在埃及求學時，發現公車上大家反而會搶別人「剛剛坐過的位子」，其他空位卻乏人問津，最主要的原因是什麼？",
+          hint: "比較看看「人體體溫」與「埃及四周氣溫」的度數差異！",
+          explanation: "老師解題小卡：埃及氣溫高達攝氏四十五度，而人體體溫只有三十七度，因此有人坐過的位子反而幫椅座降溫、坐起來更涼快。",
+          options: [
+            { text: "因為當地氣溫高達攝氏四十五度，比人體體溫高，剛有人坐過的位子反而更涼快。", correct: true },
+            { text: "因為埃及人認為坐別人剛起身的位子可以帶來好運，是一種傳統習俗。", correct: false },
+            { text: "因為埃及公車上的冷氣出風口剛好都對著前面有人坐過的座位吹。", correct: false },
+            { text: "因為其他空位大多比較髒亂，只有剛有人坐過的位子才被清理乾淨。", correct: false }
+          ]
+        },
+        {
+          id: "s4-3",
+          category: "文意理解・觀點轉變",
+          question: "作者從一開始覺得緬甸人「很沒有常識」，到後來認為這個啟發讓他在緬甸工作的十年「受用不盡」，他最主要學會了什麼？",
+          hint: "看看課文第三段，作者反思自己用「既有的想法」批判他人後做出了什麼改變。",
+          explanation: "老師解題小卡：作者體認到自己原先只憑舊經驗就恣意批判他人，從那一刻起學會放下成見、尊重並謹記在地生活的智慧。",
+          options: [
+            { text: "學會放下自己的舊經驗，懂得尊重並謹記在地生活的智慧。", correct: true },
+            { text: "學會如何挑選最耐穿的紅色呢絨面牛皮拖鞋與紗籠搭配。", correct: false },
+            { text: "學會把臺灣的生活習慣推廣給所有東南亞國家的朋友認識。", correct: false },
+            { text: "學會出國工作時只要默默觀察就好，不需要向當地人發問。", correct: false }
+          ]
+        },
+        {
+          id: "s4-4",
+          category: "文意理解・核心主旨",
+          question: "作者說：「當他對別人嗤之以鼻的當下，顯現出的或許正是自己最欠缺常識的一面。」這句話主要想傳達什麼道理？",
+          hint: "想想課文中提到「放之四海而皆準」這句話的意思。",
+          explanation: "老師解題小卡：每個地方的環境與文化不同，自己認定的「常識」不一定放之四海而皆準；輕易鄙視別人的人，反而暴露了自己的見識狹隘。",
+          options: [
+            { text: "自己認定的常識不一定放之四海而皆準，不應以單一標準輕視他人。", correct: true },
+            { text: "只要多記住各國的基本常識，就能在工作與生活中贏過其他人。", correct: false },
+            { text: "每個國家的常識完全相同，只有不愛閱讀的人才會缺乏常識。", correct: false },
+            { text: "聽到別人發表不同意見時，應該當場反駁對方才能顯得有見識。", correct: false }
+          ]
+        },
+        {
+          id: "s4-5",
+          category: "文意理解・結尾涵義",
+          question: "課文結尾寫道，作者望著自己腳上「只看得到腳背，完全看不到腳底」的緬甸拖鞋，心想「這雙大小剛好哇！」這段描寫有什麼深層含義？",
+          hint: "對照課文開頭作者覺得「小一號拖鞋很奇怪」的心情，感受他的變化。",
+          explanation: "老師解題小卡：這段首尾呼應，作者不只親自穿上了小一號的緬甸拖鞋，更象徵他真正理解、接納並欣賞在地文化，心態變得開闊愉悅。",
+          options: [
+            { text: "象徵作者已真正理解並融入在地文化，以包容愉悅的心態接納差異。", correct: true },
+            { text: "表示緬甸的鞋店終於推出了符合作者腳型尺寸的新款夾腳拖。", correct: false },
+            { text: "說明作者因為買錯鞋子尺寸，只好在心裡勉強安慰自己大小剛好。", correct: false },
+            { text: "暗示作者準備離開仰光回到家鄉，以後再也不用穿拖鞋出門。", correct: false }
+          ]
+        }
+      ],
+
+      // 第五關：句型鍊金術 BOSS 戰（4題，每題 5 分，滿分 20 分）
+      // 全部擷取自《國小國語6上句型總表》與《國小國語6上語句練習》第七課重點複句
+      stage5: [
+        {
+          id: "s5-1",
+          mode: "unscramble",
+          prompt: "【第一階段：條件複句重組】請依序點擊詞塊，排出課文原句（無論……都……）：",
+          chunks: ["在緬甸，", "無論男女，", "他們的正式服裝", "都是長到腳踝的紗籠，", "配上紅色呢絨面的牛皮拖鞋。"],
+          hint: "先說明地點「在緬甸，」，再接條件關聯詞「無論男女，」，最後描述「都是……配上……」。"
+        },
+        {
+          id: "s5-2",
+          mode: "unscramble",
+          prompt: "【第一階段：假設複句重組】請依序點擊詞塊，排出課文原句（要是……就……）：",
+          chunks: ["我們緬甸雨季長，", "要是拖鞋比腳大，", "每走一步", "就會濺起地上的雨水，", "把紗籠的下襬弄得溼答答。"],
+          hint: "先說明背景「我們緬甸雨季長，」，再用「要是……就會……」帶出假設條件與結果。"
+        },
+        {
+          id: "s5-3",
+          mode: "conjunction",
+          prompt: "【第二階段：假設複句填空】「在埃及的公車上，大家都會去搶別人剛剛坐過的位子，（　）旁邊還有其他空位，（　）總是乏人問津。」",
+          speechText: "在埃及的公車上，大家都會去搶別人剛剛坐過的位子，即使旁邊還有其他空位，也總是乏人問津。",
+          options: [
+            { text: "即使……也……", correct: true },
+            { text: "因為……所以……", correct: false },
+            { text: "不但……而且……", correct: false },
+            { text: "與其……不如……", correct: false }
+          ],
+          hint: "「旁邊還有其他空位」是假設條件，「總是乏人問津」是此條件下產生的結果（課文重點：假設複句）。"
+        },
+        {
+          id: "s5-4",
+          mode: "conjunction",
+          prompt: "【第二階段：條件複句填空】「喜歡運動的爸爸，（　）工作有多麼忙碌，（　）會抽出時間鍛鍊身體。」",
+          speechText: "喜歡運動的爸爸，無論工作有多麼忙碌，都會抽出時間鍛鍊身體。",
+          options: [
+            { text: "無論……都……", correct: true },
+            { text: "雖然……但是……", correct: false },
+            { text: "要是……就……", correct: false },
+            { text: "不是……而是……", correct: false }
+          ],
+          hint: "前面提出任何條件（工作多忙），後面都產生相同的結果（抽出時間鍛鍊），屬於第七課重點「條件複句」。"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 遊戲全域狀態管理
+    // =========================================================================
+    const STAGE_META = [
+      { key: "s1", num: 1, name: "生字解碼室", subtitle: "語詞提示＋螢幕手寫辨識", maxScore: 20 },
+      { key: "s2", num: 2, name: "聲形快打陣", subtitle: "多音字與形近字辨析", maxScore: 20 },
+      { key: "s3", num: 3, name: "檔案抓蟲去", subtitle: "圈出錯字＋螢幕手寫訂正", maxScore: 20 },
+      { key: "s4", num: 4, name: "機智解密關", subtitle: "課文文意理解挑戰", maxScore: 20 },
+      { key: "s5", num: 5, name: "句型鍊金術", subtitle: "第七課複句重組＋BOSS 戰", maxScore: 20 }
+    ];
+
+    const state = {
+      className: "601",
+      seatNo: "",
+      studentName: "",
+      gasUrl: "",
+      startTime: null,
+      timerInterval: null,
+      durationSec: 0,
+      hearts: 3,
+      combo: 0,
+      scores: { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0 },
+      completedStages: { s1: false, s2: false, s3: false, s4: false, s5: false },
+      wrongItems: [],
+      uploaded: false,
+      activeKeyHandler: null
+    };
+
+    // =========================================================================
+    // 通用工具函式
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, type = "info") {
+      const container = $("toast-container");
+      if (!container) return;
+      const styles = {
+        info: "bg-slate-800/95 border-cyan-400/60 text-cyan-100",
+        success: "bg-emerald-950/95 border-emerald-400/70 text-emerald-100",
+        warn: "bg-amber-950/95 border-amber-400/70 text-amber-100",
+        error: "bg-rose-950/95 border-rose-500/80 text-rose-100"
+      };
+      const el = document.createElement("div");
+      el.className = `px-4 py-3 rounded-xl border text-sm font-bold shadow-xl backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(-8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function showView(viewId) {
+      // 切換視圖前移除可能存在的鍵盤監聽器
+      if (state.activeKeyHandler) {
+        window.removeEventListener("keydown", state.activeKeyHandler);
+        state.activeKeyHandler = null;
+      }
+      ["view-login", "view-map", "view-stage", "view-remedial", "view-report"].forEach((id) => {
+        const el = $(id);
+        if (!el) return;
+        if (id === viewId) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-TW";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn("TTS unavailable:", e);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startGlobalTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.startTime = Date.now();
+      state.durationSec = 0;
+      $("global-timer").textContent = "00:00";
+      state.timerInterval = setInterval(() => {
+        state.durationSec = Math.floor((Date.now() - state.startTime) / 1000);
+        $("global-timer").textContent = formatTime(state.durationSec);
+      }, 1000);
+    }
+
+    function stopGlobalTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 產生均勻分散的正確答案位置（確保 A/B/C/D 皆會出現，且避免連續重複）
+    function generateBalancedAnswerPositions(count, optionCount = 4) {
+      const positions = [];
+      while (positions.length < count) {
+        const batch = shuffleArray(Array.from({ length: optionCount }, (_, i) => i));
+        for (const pos of batch) {
+          if (positions.length < count) positions.push(pos);
+        }
+      }
+      for (let i = 1; i < positions.length; i++) {
+        if (positions[i] === positions[i - 1]) {
+          const swapIdx = positions.findIndex(
+            (p, idx) =>
+              idx !== i &&
+              p !== positions[i - 1] &&
+              (idx === 0 || positions[idx - 1] !== positions[i]) &&
+              (idx === positions.length - 1 || positions[idx + 1] !== positions[i])
+          );
+          if (swapIdx >= 0) {
+            [positions[i], positions[swapIdx]] = [positions[swapIdx], positions[i]];
+          }
+        }
+      }
+      return positions;
+    }
+
+    // 將正確選項放入指定位置，其餘干擾選項隨機排列
+    function arrangeBalancedOptions(options, targetPos) {
+      const correctOpt = options.find((o) => o.correct);
+      const wrongOpts = shuffleArray(options.filter((o) => !o.correct));
+      const result = [];
+      let wIdx = 0;
+      for (let i = 0; i < options.length; i++) {
+        if (i === targetPos) result.push(correctOpt);
+        else result.push(wrongOpts[wIdx++]);
+      }
+      return result;
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製到剪貼簿！", "success");
+      } catch (e) {
+        showToast("複製失敗，請手動選取文字複製。", "warn");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function logWrongItem(item) {
+      if (!state.wrongItems.some((w) => w.id === item.id)) {
+        state.wrongItems.push(item);
+      }
+    }
+
+    // =========================================================================
+    // 地圖與關卡 HUD 控制
+    // =========================================================================
+    function renderMap() {
+      const grid = $("map-stages-grid");
+      grid.innerHTML = "";
+
+      let keysCount = 0;
+      let totalScore = 0;
+
+      STAGE_META.forEach((meta) => {
+        const done = state.completedStages[meta.key];
+        const score = state.scores[meta.key];
+        if (done) keysCount++;
+        totalScore += score;
+
+        const card = document.createElement("div");
+        card.className = `cyber-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all ${
+          done ? "border-emerald-400/60 bg-emerald-950/20" : "hover:border-cyan-400/60"
+        }`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-black tracking-wider ${
+                done ? "bg-emerald-500/20 text-emerald-300" : "bg-cyan-500/20 text-cyan-300"
+              }">STAGE ${meta.num}</span>
+              <span class="text-xs font-mono font-bold ${done ? "text-amber-300" : "text-slate-400"}">
+                ${done ? `🔑 ${score} / ${meta.maxScore} 分` : "未通關"}
+              </span>
+            </div>
+            <h3 class="text-lg font-black text-white">${meta.name}</h3>
+            <p class="text-xs text-slate-300 mt-1">${meta.subtitle}</p>
+          </div>
+          <button type="button" data-stage="${meta.key}"
+            class="btn-agent w-full py-3 rounded-xl font-black text-sm ${
+              done
+                ? "bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-emerald-300"
+                : "bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md"
+            }">
+            ${done ? "再次挑戰刷新高分" : "進入關卡解密 →"}
+          </button>
+        `;
+        card.querySelector("button").addEventListener("click", () => startStage(meta.key));
+        grid.appendChild(card);
+      });
+
+      $("map-keys-count").textContent = `${keysCount} / 5`;
+      $("map-total-score").textContent = totalScore;
+
+      const finalBox = $("map-final-box");
+      const finalBtn = $("btn-enter-final");
+      const finalIcon = $("final-box-icon");
+      const finalDesc = $("final-box-desc");
+
+      if (keysCount === 5) {
+        finalBox.classList.remove("opacity-60");
+        finalBox.classList.add("glow-amber", "border-amber-400");
+        finalIcon.className = "w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400 flex items-center justify-center text-amber-300 shrink-0";
+        finalIcon.innerHTML = `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>`;
+        finalDesc.textContent = state.wrongItems.length > 0
+          ? `5 把金鑰已集齊！先前往特訓室清零 ${state.wrongItems.length} 題錯題即可領取證書。`
+          : "5 把金鑰已集齊且零失誤！立即開啟最終寶箱領取特務證書！";
+        finalBtn.disabled = false;
+        finalBtn.className = "btn-agent w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black shadow-lg";
+        finalBtn.textContent = state.wrongItems.length > 0 ? "進入特訓室清零錯題 →" : "開啟最終寶箱領取證書 🏆";
+      } else {
+        finalBox.classList.add("opacity-60");
+        finalBox.classList.remove("glow-amber", "border-amber-400");
+        finalBtn.disabled = true;
+        finalBtn.className = "btn-agent w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-700 text-slate-400 font-bold cursor-not-allowed";
+        finalBtn.textContent = `還差 ${5 - keysCount} 把金鑰`;
+      }
+    }
+
+    function updateStageHUD(progressText) {
+      if (progressText) $("stage-hud-progress").textContent = progressText;
+
+      const heartsEl = $("stage-hearts");
+      heartsEl.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const alive = i < state.hearts;
+        heartsEl.innerHTML += `<span class="text-base ${alive ? "text-rose-500" : "text-slate-600"}">${alive ? "♥" : "♡"}</span>`;
+      }
+
+      const comboBadge = $("stage-combo-badge");
+      if (state.combo >= 2) {
+        comboBadge.classList.remove("hidden");
+        $("stage-combo-num").textContent = state.combo;
+      } else {
+        comboBadge.classList.add("hidden");
+      }
+    }
+
+    function handleWrongAnswer(tipText) {
+      state.combo = 0;
+      state.hearts = Math.max(0, state.hearts - 1);
+      updateStageHUD();
+      if (state.hearts === 0) {
+        $("revive-tip-box").textContent = tipText || "放慢腳步，仔細閱讀題目關鍵字，再試一次一定沒問題！";
+        $("modal-revive").classList.remove("hidden");
+      }
+    }
+
+    function startStage(stageKey) {
+      const meta = STAGE_META.find((s) => s.key === stageKey);
+      if (!meta) return;
+      state.hearts = 3;
+      state.combo = 0;
+      $("stage-hud-tag").textContent = `STAGE ${meta.num}`;
+      $("stage-hud-title").textContent = meta.name;
+      updateStageHUD("準備開始...");
+      showView("view-stage");
+
+      if (stageKey === "s1") runStage1();
+      else if (stageKey === "s2") runStage2();
+      else if (stageKey === "s3") runStage3();
+      else if (stageKey === "s4") runStage4();
+      else if (stageKey === "s5") runStage5();
+    }
+
+    function finishStage(stageKey, rawScore) {
+      const finalScore = Math.min(20, Math.max(0, Math.round(rawScore)));
+      state.scores[stageKey] = Math.max(state.scores[stageKey], finalScore);
+      state.completedStages[stageKey] = true;
+      const meta = STAGE_META.find((s) => s.key === stageKey);
+      showToast(`恭喜通關「${meta ? meta.name : ""}」！獲得 ${finalScore} 分與金鑰 🔑`, "success");
+      renderMap();
+      showView("view-map");
+    }
+
+    // =========================================================================
+    // 共用手寫辨識引擎與田字格手寫板元件（第一關、第三關與特訓室共用）
+    // =========================================================================
+    async function recognizeHandwriting(strokes, width, height) {
+      const ink = strokes.map((s) => [
+        s.x.map((v) => Math.round(v)),
+        s.y.map((v) => Math.round(v)),
+        s.t.map((v) => Math.round(v))
+      ]);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      try {
+        const res = await fetch(
+          "https://inputtools.google.com/request?itc=zh-hant-t-i0-handwrit&app=demopage",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify({
+              options: "enable_pre_space",
+              requests: [
+                {
+                  writing_guide: {
+                    writing_area_width: Math.round(width),
+                    writing_area_height: Math.round(height)
+                  },
+                  ink: ink,
+                  language: "zh-TW"
+                }
+              ]
+            })
+          }
+        );
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("Handwriting API status " + res.status);
+        const data = await res.json();
+        if (data && data[0] === "SUCCESS" && data[1] && data[1][0] && Array.isArray(data[1][0][1])) {
+          return { ok: true, candidates: data[1][0][1] };
+        }
+        throw new Error("Unexpected recognition format");
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.warn("Handwriting API fallback:", err);
+        return { ok: false, candidates: [] };
+      }
+    }
+
+    // 離線備援：以字形結構重疊度（F1 / Dice）比對學生筆跡與標準字型
+    function offlineTemplateMatch(strokes, targetChar) {
+      const size = 96;
+      const cTarget = document.createElement("canvas");
+      const cUser = document.createElement("canvas");
+      cTarget.width = cUser.width = size;
+      cTarget.height = cUser.height = size;
+      const ctxT = cTarget.getContext("2d");
+      const ctxU = cUser.getContext("2d");
+
+      ctxT.fillStyle = "#ffffff";
+      ctxT.font = "700 74px 'Noto Sans TC', 'DFKai-SB', serif";
+      ctxT.textAlign = "center";
+      ctxT.textBaseline = "middle";
+      ctxT.fillText(targetChar, size / 2, size / 2 + 3);
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      strokes.forEach((s) => {
+        s.x.forEach((x) => { if (x < minX) minX = x; if (x > maxX) maxX = x; });
+        s.y.forEach((y) => { if (y < minY) minY = y; if (y > maxY) maxY = y; });
+      });
+      const bw = Math.max(1, maxX - minX);
+      const bh = Math.max(1, maxY - minY);
+      const scale = 68 / Math.max(bw, bh);
+      const offsetX = (size - bw * scale) / 2 - minX * scale;
+      const offsetY = (size - bh * scale) / 2 - minY * scale;
+
+      ctxU.strokeStyle = "#ffffff";
+      ctxU.lineWidth = 7;
+      ctxU.lineCap = "round";
+      ctxU.lineJoin = "round";
+      strokes.forEach((s) => {
+        ctxU.beginPath();
+        s.x.forEach((x, i) => {
+          const px = x * scale + offsetX;
+          const py = s.y[i] * scale + offsetY;
+          if (i === 0) ctxU.moveTo(px, py);
+          else ctxU.lineTo(px, py);
+        });
+        ctxU.stroke();
+      });
+
+      const dT = ctxT.getImageData(0, 0, size, size).data;
+      const dU = ctxU.getImageData(0, 0, size, size).data;
+      let hit = 0, cntT = 0, cntU = 0;
+      for (let i = 3; i < dT.length; i += 4) {
+        const aT = dT[i] > 40;
+        const aU = dU[i] > 40;
+        if (aT) cntT++;
+        if (aU) cntU++;
+        if (aT && aU) hit++;
+      }
+      const f1 = (2 * hit) / Math.max(1, cntT + cntU);
+      return strokes.length >= 3 && f1 >= 0.36;
+    }
+
+    // 建立可重用的田字格手寫板元件
+    function createHandwritingPad(containerEl, opts = {}) {
+      const size = opts.size || 260;
+      const initialStrokes = opts.initialStrokes || [];
+      let strokes = initialStrokes.map((s) => ({ x: [...s.x], y: [...s.y], t: [...s.t] }));
+      let locked = false;
+      let isDrawing = false;
+      let currentStroke = null;
+      let strokeStartTime = 0;
+
+      containerEl.innerHTML = `
+        <div class="flex flex-col items-center gap-2.5">
+          <div class="hw-wrap relative rounded-2xl bg-slate-950 border-2 border-cyan-500/60 shadow-inner overflow-hidden" style="width:${size}px;height:${size}px;">
+            <canvas class="hw-canvas handwriting-canvas w-full h-full block"></canvas>
+            <span class="hw-badge pointer-events-none absolute top-2 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/80 border border-slate-700 text-[11px] font-mono text-slate-400">0 筆</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2" style="width:${size}px;">
+            <button type="button" class="hw-undo btn-agent py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs">
+              ↩ 撤銷一筆
+            </button>
+            <button type="button" class="hw-clear btn-agent py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs">
+              🗑 清除重寫
+            </button>
+          </div>
+        </div>
+      `;
+
+      const wrap = containerEl.querySelector(".hw-wrap");
+      const canvas = containerEl.querySelector(".hw-canvas");
+      const badge = containerEl.querySelector(".hw-badge");
+      const undoBtn = containerEl.querySelector(".hw-undo");
+      const clearBtn = containerEl.querySelector(".hw-clear");
+      const ctx = canvas.getContext("2d");
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.scale(dpr, dpr);
+
+      function redraw() {
+        ctx.clearRect(0, 0, size, size);
+
+        // 田字格與米字輔助線
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(size / 2, 0); ctx.lineTo(size / 2, size);
+        ctx.moveTo(0, size / 2); ctx.lineTo(size, size / 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(size, size);
+        ctx.moveTo(size, 0); ctx.lineTo(0, size);
+        ctx.stroke();
+        ctx.restore();
+
+        // 筆跡
+        ctx.save();
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = size >= 240 ? 6.5 : 5.5;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(34, 211, 238, 0.35)";
+        ctx.shadowBlur = 4;
+
+        strokes.forEach((s) => {
+          if (s.x.length === 0) return;
+          ctx.beginPath();
+          if (s.x.length === 1) {
+            ctx.arc(s.x[0], s.y[0], 3, 0, Math.PI * 2);
+            ctx.fillStyle = "#f8fafc";
+            ctx.fill();
+          } else {
+            ctx.moveTo(s.x[0], s.y[0]);
+            for (let i = 1; i < s.x.length; i++) {
+              ctx.lineTo(s.x[i], s.y[i]);
+            }
+            ctx.stroke();
+          }
+        });
+        ctx.restore();
+
+        badge.textContent = `${strokes.length} 筆`;
+        if (typeof opts.onChange === "function") opts.onChange(strokes);
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * size,
+          y: ((e.clientY - rect.top) / rect.height) * size
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (locked) return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        isDrawing = true;
+        if (strokes.length === 0) strokeStartTime = Date.now();
+        const pos = getPos(e);
+        currentStroke = { x: [pos.x], y: [pos.y], t: [Date.now() - strokeStartTime] };
+        strokes.push(currentStroke);
+        redraw();
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing || locked || !currentStroke) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        const lastX = currentStroke.x[currentStroke.x.length - 1];
+        const lastY = currentStroke.y[currentStroke.y.length - 1];
+        if (Math.hypot(pos.x - lastX, pos.y - lastY) < 2) return;
+        currentStroke.x.push(pos.x);
+        currentStroke.y.push(pos.y);
+        currentStroke.t.push(Date.now() - strokeStartTime);
+        redraw();
+      });
+
+      function endStroke(e) {
+        if (!isDrawing) return;
+        isDrawing = false;
+        currentStroke = null;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      canvas.addEventListener("pointerup", endStroke);
+      canvas.addEventListener("pointercancel", endStroke);
+
+      undoBtn.addEventListener("click", () => {
+        if (locked || strokes.length === 0) return;
+        strokes.pop();
+        redraw();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        if (locked) return;
+        strokes = [];
+        redraw();
+      });
+
+      redraw();
+
+      return {
+        getStrokes: () => strokes,
+        getSize: () => size,
+        lock: () => {
+          locked = true;
+          undoBtn.disabled = true;
+          clearBtn.disabled = true;
+          undoBtn.classList.add("opacity-50", "cursor-not-allowed");
+          clearBtn.classList.add("opacity-50", "cursor-not-allowed");
+        },
+        unlock: () => {
+          locked = false;
+          undoBtn.disabled = false;
+          clearBtn.disabled = false;
+          undoBtn.classList.remove("opacity-50", "cursor-not-allowed");
+          clearBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        },
+        clear: () => {
+          strokes = [];
+          redraw();
+        },
+        setBorderState: (status) => {
+          wrap.classList.remove("border-cyan-500/60", "border-emerald-400", "border-rose-500", "animate-shake");
+          if (status === "success") wrap.classList.add("border-emerald-400");
+          else if (status === "error") wrap.classList.add("border-rose-500", "animate-shake");
+          else wrap.classList.add("border-cyan-500/60");
+        }
+      };
+    }
+
+    // 辨識單一手寫板是否符合目標國字
+    async function evaluateHandwriting(pad, targetChar) {
+      const strokes = pad.getStrokes();
+      const size = pad.getSize();
+      const result = await recognizeHandwriting(strokes, size, size);
+
+      if (result.ok && result.candidates.length > 0) {
+        const recognizedChar = result.candidates[0];
+        // 寬容檢查：前 2 名候選字若為目標字且首選非明顯形近錯字，仍以首選為主（精準批改）
+        return {
+          isCorrect: recognizedChar === targetChar,
+          recognizedChar,
+          usedOffline: false
+        };
+      } else {
+        const matched = offlineTemplateMatch(strokes, targetChar);
+        return {
+          isCorrect: matched,
+          recognizedChar: matched ? targetChar : "字形不符",
+          usedOffline: true
+        };
+      }
+    }
+
+    // =========================================================================
+    // 第一關：生字解碼室（語詞提示＋田字格手寫板＋系統自動辨識批改）
+    // =========================================================================
+    function runStage1() {
+      const questions = LESSON_DATA.stage1;
+      let idx = 0;
+      let stageScore = 0;
+
+      function renderQ() {
+        const q = questions[idx];
+        let locked = false;
+        updateStageHUD(`進度：${idx + 1} / ${questions.length}`);
+
+        $("stage-body").innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-black">生字手寫解碼（請直接用手指、觸控筆或滑鼠書寫）</span>
+              <button id="s1-tts" type="button" class="btn-agent px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                🔊 聽語詞與例句
+              </button>
+            </div>
+
+            <!-- 語詞、注音、詞義與例句提示卡 -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-700 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                <div class="flex items-baseline gap-3">
+                  <span class="text-xs font-bold text-slate-400">語詞提示</span>
+                  <span class="text-2xl sm:text-3xl font-black text-white tracking-widest">${q.wordHint}</span>
+                </div>
+                <div class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black text-lg tracking-wider">
+                  ${q.zhuyin}
+                </div>
+              </div>
+              <div class="space-y-1.5 text-sm sm:text-base">
+                <p class="text-slate-300"><strong class="text-cyan-300">詞義解釋：</strong>${q.meaning}</p>
+                <p class="text-slate-200 leading-relaxed"><strong class="text-cyan-300">情境例句：</strong>${q.example}</p>
+              </div>
+            </div>
+
+            <!-- 田字格手寫區與送出按鈕 -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 pt-1">
+              <div id="s1-pad-mount"></div>
+              <div class="flex flex-col gap-3 w-full max-w-[260px]">
+                <p class="text-xs text-slate-400 text-center">請在左側田字格內工整寫出正確國字</p>
+                <button id="s1-submit" type="button"
+                  class="btn-agent w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-lg shadow-lg glow-cyan">
+                  ✓ 提交系統批改
+                </button>
+              </div>
+            </div>
+
+            <!-- 批改結果與易錯筆畫提醒區 -->
+            <div id="s1-feedback" class="hidden space-y-4"></div>
+          </div>
+        `;
+
+        const pad = createHandwritingPad($("s1-pad-mount"), { size: 260 });
+        const submitBtn = $("s1-submit");
+
+        const fullWord = q.wordHint.replace("（　）", q.char);
+        const fullExample = q.example.replace("（　）", q.char);
+        $("s1-tts").addEventListener("click", () => speakText(`${fullWord}。${fullExample}`));
+
+        submitBtn.addEventListener("click", async () => {
+          if (locked) return;
+          if (pad.getStrokes().length === 0) {
+            showToast("請先在田字格中寫出國字再提交喔！", "warn");
+            return;
+          }
+
+          locked = true;
+          pad.lock();
+          submitBtn.disabled = true;
+          submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+          submitBtn.textContent = "🔍 系統掃描辨識中...";
+
+          const { isCorrect, recognizedChar, usedOffline } = await evaluateHandwriting(pad, q.char);
+          if (usedOffline) showToast("目前為離線辨識模式，已啟用字形結構比對", "info");
+
+          const fb = $("s1-feedback");
+          fb.classList.remove("hidden");
+
+          if (isCorrect) {
+            state.combo++;
+            stageScore += 4;
+            updateStageHUD();
+            pad.setBorderState("success");
+            submitBtn.textContent = "✓ 辨識正確！";
+            showToast(`手寫解碼成功！正確寫出「${q.char}」`, "success");
+            speakText(fullWord);
+
+            fb.innerHTML = `
+              <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-sm text-emerald-100">
+                  <div class="font-black text-emerald-300 mb-1">✓ 完全正確！系統辨識你寫的正是「${q.char}」（${fullWord}）</div>
+                  <p class="text-xs text-slate-300">${q.pitfall}</p>
+                </div>
+                <button id="s1-next" type="button" class="btn-agent px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shrink-0">下一題 →</button>
+              </div>
+            `;
+          } else {
+            pad.setBorderState("error");
+            submitBtn.textContent = "✕ 辨識結果不符";
+            logWrongItem({
+              id: q.id,
+              mode: "handwrite",
+              stageName: "生字解碼室",
+              label: `生字手寫：${fullWord}`,
+              prompt: `語詞「${q.wordHint}（${q.zhuyin}）」：${q.meaning}`,
+              answer: q.char,
+              explanation: q.pitfall
+            });
+            showToast(`答錯了！正確國字是「${q.char}」`, "error");
+            handleWrongAnswer(q.pitfall);
+
+            const recogMsg = usedOffline
+              ? `✕ 筆跡與正確國字「${q.char}」（${fullWord}）不符`
+              : `✕ 系統辨識你寫的是「${recognizedChar}」，正確國字為「${q.char}」（${fullWord}）`;
+
+            fb.innerHTML = `
+              <div class="p-4 rounded-xl bg-rose-950/60 border-2 border-rose-500 pitfall-flash space-y-3">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-xl bg-slate-900 border border-rose-400 flex items-center justify-center text-4xl font-black text-white shrink-0">${q.char}</div>
+                  <div>
+                    <div class="text-sm font-black text-rose-300">${recogMsg}</div>
+                    <p class="text-sm text-rose-100 font-medium mt-1">${q.pitfall}</p>
+                  </div>
+                </div>
+                <button id="s1-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm">我記住了！下一題 →</button>
+              </div>
+            `;
+          }
+
+          $("s1-next").addEventListener("click", () => {
+            idx++;
+            if (idx < questions.length) renderQ();
+            else finishStage("s1", stageScore);
+          });
+        });
+      }
+
+      renderQ();
+    }
+
+    // =========================================================================
+    // 第二關：聲形快打陣（左右雙軌二選一＋答錯對照卡）
+    // =========================================================================
+    function runStage2() {
+      const questions = LESSON_DATA.stage2;
+      let idx = 0;
+      let correctCount = 0;
+
+      function renderQ() {
+        const q = questions[idx];
+        let locked = false;
+        updateStageHUD(`進度：${idx + 1} / ${questions.length}`);
+
+        $("stage-body").innerHTML = `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-black">${q.type}快打（可點擊或按鍵盤 ← / →）</span>
+              <button id="s2-tts" type="button" class="btn-agent px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-300">
+                🔊 語音朗讀
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-700 text-center">
+              <p class="text-lg sm:text-2xl font-black text-white leading-relaxed">${q.prompt}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button id="s2-left" type="button" class="btn-agent py-8 px-4 rounded-2xl bg-slate-800/90 hover:bg-cyan-950/60 border-2 border-cyan-500/40 hover:border-cyan-400 text-3xl sm:text-4xl font-black text-white shadow-lg flex flex-col items-center gap-2">
+                <span class="text-xs font-mono text-cyan-400">← 左軌</span>
+                <span>${q.left.label}</span>
+              </button>
+              <button id="s2-right" type="button" class="btn-agent py-8 px-4 rounded-2xl bg-slate-800/90 hover:bg-amber-950/50 border-2 border-amber-500/40 hover:border-amber-400 text-3xl sm:text-4xl font-black text-white shadow-lg flex flex-col items-center gap-2">
+                <span class="text-xs font-mono text-amber-400">右軌 →</span>
+                <span>${q.right.label}</span>
+              </button>
+            </div>
+
+            <div id="s2-feedback" class="hidden"></div>
+          </div>
+        `;
+
+        $("s2-tts").addEventListener("click", () => speakText(q.speechText));
+
+        function handleChoice(side) {
+          if (locked) return;
+          locked = true;
+          const chosen = side === "left" ? q.left : q.right;
+          const correctOpt = q.left.correct ? q.left : q.right;
+          const btnEl = $(side === "left" ? "s2-left" : "s2-right");
+          const fb = $("s2-feedback");
+          fb.classList.remove("hidden");
+
+          if (chosen.correct) {
+            correctCount++;
+            state.combo++;
+            updateStageHUD();
+            btnEl.classList.add("border-emerald-400", "bg-emerald-950/60");
+            showToast("命中目標！反應超快！", "success");
+            fb.innerHTML = `
+              <div class="p-4 rounded-xl bg-emerald-950/50 border border-emerald-400/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-sm text-emerald-100">
+                  <div class="font-black text-emerald-300 mb-1">✓ 正確答案：${correctOpt.label}</div>
+                  <div class="text-xs text-slate-300">${q.compare}</div>
+                </div>
+                <button id="s2-next" type="button" class="btn-agent px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shrink-0">下一題 →</button>
+              </div>
+            `;
+          } else {
+            btnEl.classList.add("border-rose-500", "bg-rose-950/60", "animate-shake");
+            logWrongItem({
+              id: q.id,
+              mode: "choice",
+              stageName: "聲形快打陣",
+              label: `字音字形：${q.speechText}`,
+              prompt: q.prompt,
+              options: [q.left.label, q.right.label],
+              answer: correctOpt.label,
+              explanation: q.compare
+            });
+            showToast(`答錯囉！正確是「${correctOpt.label}」`, "error");
+            handleWrongAnswer(q.compare);
+            fb.innerHTML = `
+              <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-500 space-y-3">
+                <div class="text-sm font-black text-rose-300">✕ 辨識對照卡（正確答案：${correctOpt.label}）</div>
+                <p class="text-sm text-rose-100">${q.compare}</p>
+                <button id="s2-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm">記住了！下一題 →</button>
+              </div>
+            `;
+          }
+
+          $("s2-next").addEventListener("click", () => {
+            idx++;
+            if (idx < questions.length) renderQ();
+            else finishStage("s2", Math.round((correctCount / questions.length) * 20));
+          });
+        }
+
+        $("s2-left").addEventListener("click", () => handleChoice("left"));
+        $("s2-right").addEventListener("click", () => handleChoice("right"));
+
+        if (state.activeKeyHandler) window.removeEventListener("keydown", state.activeKeyHandler);
+        state.activeKeyHandler = (e) => {
+          if (e.key === "ArrowLeft") handleChoice("left");
+          else if (e.key === "ArrowRight") handleChoice("right");
+        };
+        window.addEventListener("keydown", state.activeKeyHandler);
+      }
+
+      renderQ();
+    }
+
+    // =========================================================================
+    // 第三關：檔案抓蟲去（自己點擊圈出錯字＋下方田字格手寫訂正＋系統批改）
+    // =========================================================================
+    function runStage3() {
+      const questions = LESSON_DATA.stage3;
+      const totalTyposAll = questions.reduce((sum, q) => sum + q.typos.length, 0);
+      let idx = 0;
+      let totalCorrectTypos = 0;
+
+      function renderQ() {
+        const q = questions[idx];
+        const chars = Array.from(q.text);
+        const punctuation = /[，。、！？「」『』：；（）\s]/;
+        let locked = false;
+
+        // 記錄每個被圈出字元索引的筆跡：Map<charIndex, strokes[]>
+        const circledOrder = [];
+        const savedStrokes = new Map();
+        const activePads = new Map(); // charIndex -> padInstance
+
+        updateStageHUD(`進度：${idx + 1} / ${questions.length}`);
+
+        $("stage-body").innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-black">
+                檔案抓蟲偵探（本句共有 ${q.typos.length} 個錯字：請先點擊句子圈出錯字，再於下方手寫訂正）
+              </span>
+              <button id="s3-hint-btn" type="button" class="btn-agent px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-300">
+                🔍 放大鏡提示
+              </button>
+            </div>
+
+            <!-- 提示訊息框 -->
+            <div id="s3-hint-box" class="hidden p-3 rounded-xl bg-amber-950/50 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-semibold">
+              ${q.hint}
+            </div>
+
+            <!-- 互動句子區 -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-700">
+              <p class="text-xs text-slate-400 mb-3">👇 點擊句子中的錯字畫上紅圈（再點一次可取消）：</p>
+              <div id="s3-sentence" class="text-2xl sm:text-3xl leading-[2.1] tracking-wide font-bold text-slate-100"></div>
+            </div>
+
+            <!-- 動態手寫訂正區 -->
+            <div id="s3-pads-section" class="space-y-3">
+              <div class="p-5 rounded-2xl bg-slate-900/60 border border-dashed border-slate-700 text-center text-sm text-slate-400">
+                請先在上方句子中點擊圈出 <strong class="text-rose-300">${q.typos.length}</strong> 個錯字，下方就會出現手寫訂正格！
+              </div>
+            </div>
+
+            <!-- 提交按鈕 -->
+            <button id="s3-submit" type="button"
+              class="btn-agent w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-lg shadow-lg glow-cyan">
+              ✓ 提交系統批改（已圈選 <span id="s3-count">0</span> / ${q.typos.length} 個字）
+            </button>
+
+            <!-- 批改結果區 -->
+            <div id="s3-feedback" class="hidden space-y-3"></div>
+          </div>
+        `;
+
+        const sentenceEl = $("s3-sentence");
+        const padsSection = $("s3-pads-section");
+        const submitBtn = $("s3-submit");
+
+        // 渲染句子中每一個字元
+        chars.forEach((ch, cIdx) => {
+          const span = document.createElement("span");
+          span.textContent = ch;
+          span.dataset.idx = cIdx;
+          if (!punctuation.test(ch)) {
+            span.className = "bug-char";
+            span.addEventListener("click", () => {
+              if (locked) return;
+              const existingPos = circledOrder.indexOf(cIdx);
+              if (existingPos >= 0) {
+                // 取消圈選
+                circledOrder.splice(existingPos, 1);
+                savedStrokes.delete(cIdx);
+                span.classList.remove("circled");
+              } else {
+                if (circledOrder.length >= q.typos.length) {
+                  showToast(`這一句共有 ${q.typos.length} 個錯字喔！如需改選請先點一下已圈的字取消。`, "warn");
+                  return;
+                }
+                circledOrder.push(cIdx);
+                span.classList.add("circled");
+              }
+              renderCorrectionPads();
+            });
+          } else {
+            span.className = "text-slate-400 mx-0.5";
+          }
+          sentenceEl.appendChild(span);
+        });
+
+        // 依據圈出的字動態渲染田字格手寫訂正卡片（保留尚未清除的筆跡）
+        function renderCorrectionPads() {
+          // 先備份目前各手寫板的筆跡
+          activePads.forEach((pad, key) => {
+            savedStrokes.set(key, pad.getStrokes());
+          });
+          activePads.clear();
+
+          $("s3-count").textContent = circledOrder.length;
+
+          if (circledOrder.length === 0) {
+            padsSection.innerHTML = `
+              <div class="p-5 rounded-2xl bg-slate-900/60 border border-dashed border-slate-700 text-center text-sm text-slate-400">
+                請先在上方句子中點擊圈出 <strong class="text-rose-300">${q.typos.length}</strong> 個錯字，下方就會出現手寫訂正格！
+              </div>
+            `;
+            return;
+          }
+
+          padsSection.innerHTML = `<div id="s3-pads-grid" class="grid grid-cols-1 ${circledOrder.length > 1 ? "sm:grid-cols-2" : ""} gap-4 justify-items-center"></div>`;
+          const grid = $("s3-pads-grid");
+
+          circledOrder.forEach((cIdx, orderNum) => {
+            const wrongChar = chars[cIdx];
+            const card = document.createElement("div");
+            card.className = "w-full max-w-xs p-4 rounded-2xl bg-slate-900/90 border border-rose-500/40 flex flex-col items-center gap-3";
+            card.innerHTML = `
+              <div class="flex items-center gap-2 text-sm font-black text-white">
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs">訂正 ${orderNum + 1}</span>
+                <span>把「<span class="text-rose-400 text-lg">${wrongChar}</span>」改寫成：</span>
+              </div>
+              <div class="s3-pad-slot"></div>
+            `;
+            grid.appendChild(card);
+
+            const pad = createHandwritingPad(card.querySelector(".s3-pad-slot"), {
+              size: 210,
+              initialStrokes: savedStrokes.get(cIdx) || []
+            });
+            activePads.set(cIdx, pad);
+          });
+        }
+
+        $("s3-hint-btn").addEventListener("click", () => {
+          $("s3-hint-box").classList.remove("hidden");
+        });
+
+        submitBtn.addEventListener("click", async () => {
+          if (locked) return;
+          if (circledOrder.length < q.typos.length) {
+            showToast(`請先圈出全部 ${q.typos.length} 個錯字再提交！`, "warn");
+            return;
+          }
+
+          // 確認每個手寫格都有下筆
+          for (const cIdx of circledOrder) {
+            const pad = activePads.get(cIdx);
+            if (!pad || pad.getStrokes().length === 0) {
+              showToast(`請在「${chars[cIdx]}」下方的田字格內寫出正確國字喔！`, "warn");
+              return;
+            }
+          }
+
+          locked = true;
+          submitBtn.disabled = true;
+          submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+          submitBtn.textContent = "🔍 系統掃描手寫訂正中...";
+          activePads.forEach((pad) => pad.lock());
+
+          // 找出本句所有真正錯字的位置
+          const expectedMap = new Map(); // charIndex -> typoObj
+          q.typos.forEach((t) => {
+            const pos = chars.findIndex((ch, i) => ch === t.wrong && !expectedMap.has(i));
+            if (pos >= 0) expectedMap.set(pos, t);
+          });
+
+          // 平行辨識所有手寫格
+          const results = await Promise.all(
+            circledOrder.map(async (cIdx) => {
+              const pad = activePads.get(cIdx);
+              const typo = expectedMap.get(cIdx) || null;
+              if (!typo) {
+                // 學生圈到了原本就對的字
+                const rawRecog = await recognizeHandwriting(pad.getStrokes(), pad.getSize(), pad.getSize());
+                const recognized = (rawRecog.ok && rawRecog.candidates[0]) ? rawRecog.candidates[0] : "（非錯字）";
+                return { cIdx, wrongChar: chars[cIdx], isTypoSpot: false, isCorrect: false, recognizedChar: recognized, typo: null };
+              }
+              const evalRes = await evaluateHandwriting(pad, typo.correct);
+              return {
+                cIdx,
+                wrongChar: chars[cIdx],
+                isTypoSpot: true,
+                isCorrect: evalRes.isCorrect,
+                recognizedChar: evalRes.recognizedChar,
+                usedOffline: evalRes.usedOffline,
+                typo
+              };
+            })
+          );
+
+          let qCorrectCount = 0;
+          const detailLines = [];
+          const spanList = sentenceEl.querySelectorAll("span");
+
+          results.forEach((r) => {
+            const pad = activePads.get(r.cIdx);
+            if (r.isTypoSpot && r.isCorrect) {
+              qCorrectCount++;
+              pad.setBorderState("success");
+              spanList[r.cIdx].classList.remove("circled");
+              spanList[r.cIdx].classList.add("fixed");
+              spanList[r.cIdx].textContent = r.typo.correct;
+              detailLines.push(`<div class="text-emerald-300">✓ 「${r.wrongChar}」→「${r.typo.correct}」訂正正確！<span class="text-slate-300 font-normal ml-1">${r.typo.note}</span></div>`);
+            } else if (r.isTypoSpot && !r.isCorrect) {
+              pad.setBorderState("error");
+              detailLines.push(`<div class="text-rose-300">✕ 圈對錯字「${r.wrongChar}」，但系統辨識你寫成「${r.recognizedChar}」，應改為「<strong class="text-white">${r.typo.correct}</strong>」。<span class="text-slate-300 font-normal ml-1">${r.typo.note}</span></div>`);
+              logWrongItem({
+                id: `${q.id}-${r.typo.correct}`,
+                mode: "handwrite",
+                stageName: "檔案抓蟲去",
+                label: `改錯訂正：${r.wrongChar}→${r.typo.correct}`,
+                prompt: `原句：「${q.text}」中，錯字「${r.wrongChar}」應改寫為哪一個字？`,
+                answer: r.typo.correct,
+                explanation: r.typo.note
+              });
+            } else {
+              pad.setBorderState("error");
+              detailLines.push(`<div class="text-rose-300">✕ 「${r.wrongChar}」這個字本來就寫對了，不是錯字喔！</div>`);
+            }
+          });
+
+          // 標記遺漏沒圈到的錯字
+          expectedMap.forEach((typo, expectedIdx) => {
+            if (!circledOrder.includes(expectedIdx)) {
+              spanList[expectedIdx].classList.add("missed");
+              detailLines.push(`<div class="text-amber-300">⚠ 漏抓錯字「${typo.wrong}」→ 應改為「<strong class="text-white">${typo.correct}</strong>」。<span class="text-slate-300 font-normal ml-1">${typo.note}</span></div>`);
+              logWrongItem({
+                id: `${q.id}-${typo.correct}`,
+                mode: "handwrite",
+                stageName: "檔案抓蟲去",
+                label: `改錯漏抓：${typo.wrong}→${typo.correct}`,
+                prompt: `原句：「${q.text}」中，錯字「${typo.wrong}」應改寫為哪一個字？`,
+                answer: typo.correct,
+                explanation: typo.note
+              });
+            }
+          });
+
+          totalCorrectTypos += qCorrectCount;
+          const allRight = qCorrectCount === q.typos.length;
+          const fb = $("s3-feedback");
+          fb.classList.remove("hidden");
+
+          if (allRight) {
+            state.combo++;
+            updateStageHUD();
+            submitBtn.textContent = "✓ 抓蟲與手寫訂正全對！";
+            showToast("太厲害了！錯字抓得準、字也寫得對！", "success");
+            fb.innerHTML = `
+              <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/60 space-y-2.5 text-sm font-bold">
+                ${detailLines.join("")}
+                <button id="s3-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm mt-2">下一題 →</button>
+              </div>
+            `;
+          } else {
+            submitBtn.textContent = "✕ 部分訂正有誤";
+            showToast("有錯字沒抓準或手寫訂正有誤，看看解析喔！", "error");
+            handleWrongAnswer(q.typos.map((t) => t.note).join(" "));
+            fb.innerHTML = `
+              <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-500 space-y-2.5 text-sm font-bold">
+                ${detailLines.join("")}
+                <button id="s3-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm mt-2">看懂解析了！下一題 →</button>
+              </div>
+            `;
+          }
+
+          $("s3-next").addEventListener("click", () => {
+            idx++;
+            if (idx < questions.length) renderQ();
+            else finishStage("s3", Math.round((totalCorrectTypos / totalTyposAll) * 20));
+          });
+        });
+      }
+
+      renderQ();
+    }
+
+    // =========================================================================
+    // 第四關：機智解密關（課文文意理解選擇題＋雙道具＋解題小卡）
+    // =========================================================================
+    function runStage4() {
+      const questions = LESSON_DATA.stage4;
+      const balancedPositions = generateBalancedAnswerPositions(questions.length, 4);
+      let idx = 0;
+      let stageScore = 0;
+      let usedFifty = false;
+      let usedHint = false;
+
+      function renderQ() {
+        const q = questions[idx];
+        const shuffled = arrangeBalancedOptions(q.options, balancedPositions[idx]);
+        let locked = false;
+        updateStageHUD(`進度：${idx + 1} / ${questions.length}`);
+
+        $("stage-body").innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-black">${q.category}</span>
+              <div class="flex items-center gap-2">
+                <button id="s4-prop-50" type="button" ${usedFifty ? "disabled" : ""}
+                  class="btn-agent px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    usedFifty
+                      ? "bg-slate-800/50 border-slate-700 text-slate-500 cursor-not-allowed line-through"
+                      : "bg-cyan-500/20 hover:bg-cyan-500/30 border-cyan-400/50 text-cyan-300"
+                  }">
+                  ✂ 刪去兩個錯誤選項
+                </button>
+                <button id="s4-prop-hint" type="button" ${usedHint ? "disabled" : ""}
+                  class="btn-agent px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    usedHint
+                      ? "bg-slate-800/50 border-slate-700 text-slate-500 cursor-not-allowed line-through"
+                      : "bg-amber-500/20 hover:bg-amber-500/30 border-amber-400/50 text-amber-300"
+                  }">
+                  💡 課文關鍵句提示
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-700">
+              <p class="text-lg sm:text-xl font-black text-white leading-relaxed">${q.question}</p>
+              <div id="s4-hint-box" class="hidden mt-3 p-3 rounded-xl bg-amber-950/60 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-semibold">
+                💡 提示：${q.hint}
+              </div>
+            </div>
+
+            <div id="s4-options" class="grid grid-cols-1 gap-3">
+              ${shuffled.map((opt, i) => `
+                <button type="button" data-i="${i}" class="s4-opt btn-agent text-left p-4 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600 hover:border-cyan-400 text-sm sm:text-base font-bold text-slate-100 flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-600 text-cyan-300 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">${["A", "B", "C", "D"][i]}</span>
+                  <span class="leading-relaxed">${opt.text}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div id="s4-feedback" class="hidden"></div>
+          </div>
+        `;
+
+        const optBtns = Array.from(document.querySelectorAll(".s4-opt"));
+
+        // 道具一：刪去兩個錯誤選項
+        $("s4-prop-50").addEventListener("click", () => {
+          if (usedFifty || locked) return;
+          usedFifty = true;
+          let removed = 0;
+          optBtns.forEach((btn, i) => {
+            if (!shuffled[i].correct && removed < 2) {
+              btn.disabled = true;
+              btn.classList.add("opacity-30", "line-through", "cursor-not-allowed");
+              removed++;
+            }
+          });
+          $("s4-prop-50").disabled = true;
+          $("s4-prop-50").classList.add("opacity-40", "line-through");
+          showToast("已使用道具：刪去兩個錯誤選項！", "info");
+        });
+
+        // 道具二：課文關鍵句提示
+        $("s4-prop-hint").addEventListener("click", () => {
+          if (usedHint || locked) return;
+          usedHint = true;
+          $("s4-hint-box").classList.remove("hidden");
+          $("s4-prop-hint").disabled = true;
+          $("s4-prop-hint").classList.add("opacity-40", "line-through");
+          showToast("已開啟課文關鍵提示！", "info");
+        });
+
+        optBtns.forEach((btn, i) => {
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            locked = true;
+            const chosen = shuffled[i];
+            const correctOpt = shuffled.find((o) => o.correct);
+            const fb = $("s4-feedback");
+            fb.classList.remove("hidden");
+
+            optBtns.forEach((b, j) => {
+              b.disabled = true;
+              if (shuffled[j].correct) b.classList.add("border-emerald-400", "bg-emerald-950/60");
+            });
+
+            if (chosen.correct) {
+              stageScore += 4;
+              state.combo++;
+              updateStageHUD();
+              showToast("文意理解完全正確！", "success");
+              fb.innerHTML = `
+                <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/60 space-y-3">
+                  <div class="text-sm font-bold text-emerald-200">✓ ${q.explanation}</div>
+                  <button id="s4-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">下一題 →</button>
+                </div>
+              `;
+            } else {
+              btn.classList.add("border-rose-500", "bg-rose-950/60", "animate-shake");
+              logWrongItem({
+                id: q.id,
+                mode: "choice",
+                stageName: "機智解密關",
+                label: `文意理解：${q.category}`,
+                prompt: q.question,
+                options: q.options.map((o) => o.text),
+                answer: correctOpt.text,
+                explanation: q.explanation
+              });
+              showToast("答錯了！看看老師解題小卡喔！", "error");
+              handleWrongAnswer(q.explanation);
+              fb.innerHTML = `
+                <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-500 space-y-3">
+                  <div class="text-sm font-bold text-rose-200">✕ ${q.explanation}</div>
+                  <button id="s4-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm">了解原因了！下一題 →</button>
+                </div>
+              `;
+            }
+
+            $("s4-next").addEventListener("click", () => {
+              idx++;
+              if (idx < questions.length) renderQ();
+              else finishStage("s4", stageScore);
+            });
+          });
+        });
+      }
+
+      renderQ();
+    }
+
+    // =========================================================================
+    // 第五關：句型鍊金術 BOSS 戰（複句詞塊重組＋關聯詞填空）
+    // =========================================================================
+    function runStage5() {
+      const questions = LESSON_DATA.stage5;
+      const conjCount = questions.filter((q) => q.mode === "conjunction").length;
+      const conjPositions = generateBalancedAnswerPositions(conjCount, 4);
+      let conjIdx = 0;
+      let idx = 0;
+      let stageScore = 0;
+      let bossHp = 100;
+
+      function renderQ() {
+        const q = questions[idx];
+        let locked = false;
+        updateStageHUD(`BOSS 戰進度：${idx + 1} / ${questions.length}`);
+
+        const bossHeaderHtml = `
+          <div id="boss-card" class="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-purple-950/50 to-slate-900 border border-purple-500/40 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-400/60 flex items-center justify-center text-2xl shrink-0">👾</div>
+              <div>
+                <div class="text-xs font-black text-purple-300 tracking-wider">FINAL BOSS // 語法干擾魔王</div>
+                <div class="text-sm font-bold text-white">答對句型即可發動攻擊，擊破防護罩！</div>
+              </div>
+            </div>
+            <div class="w-32 sm:w-44 shrink-0">
+              <div class="flex justify-between text-xs font-mono font-bold mb-1">
+                <span class="text-rose-400">BOSS HP</span>
+                <span id="boss-hp-text" class="text-white">${bossHp}%</span>
+              </div>
+              <div class="h-3 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+                <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-purple-500 transition-all duration-500" style="width:${bossHp}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (q.mode === "unscramble") {
+          const pool = shuffleArray(q.chunks.map((text, origIdx) => ({ text, id: origIdx })));
+          const selected = [];
+
+          $("stage-body").innerHTML = `
+            <div class="space-y-5">
+              ${bossHeaderHtml}
+              <p class="text-sm sm:text-base font-black text-cyan-300">${q.prompt}</p>
+
+              <!-- 答案組裝槽 -->
+              <div class="p-4 min-h-[96px] rounded-2xl bg-slate-950/90 border-2 border-dashed border-cyan-500/50 flex flex-wrap gap-2 items-center" id="s5-answer-zone">
+                <span class="text-xs text-slate-500">請依序點擊下方詞塊放入這裡...</span>
+              </div>
+
+              <!-- 詞塊池 -->
+              <div class="flex flex-wrap gap-2.5" id="s5-pool-zone"></div>
+
+              <div class="flex flex-wrap gap-3">
+                <button id="s5-reset" type="button" class="btn-agent px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm">重排詞塊</button>
+                <button id="s5-tts" type="button" class="btn-agent px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 font-bold text-sm">🔊 朗讀目前句子</button>
+                <button id="s5-attack" type="button" class="btn-agent flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 text-white font-black text-base shadow-lg">⚔ 確認句子・發動攻擊</button>
+              </div>
+
+              <div id="s5-feedback" class="hidden"></div>
+            </div>
+          `;
+
+          function drawZones() {
+            const ansZone = $("s5-answer-zone");
+            const poolZone = $("s5-pool-zone");
+            ansZone.innerHTML = "";
+            poolZone.innerHTML = "";
+
+            if (selected.length === 0) {
+              ansZone.innerHTML = `<span class="text-xs text-slate-500">請依序點擊下方詞塊放入這裡...</span>`;
+            } else {
+              selected.forEach((item, sIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn-agent px-3.5 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400 text-cyan-100 font-bold text-sm sm:text-base";
+                btn.textContent = item.text;
+                btn.addEventListener("click", () => {
+                  if (locked) return;
+                  selected.splice(sIdx, 1);
+                  drawZones();
+                });
+                ansZone.appendChild(btn);
+              });
+            }
+
+            pool.forEach((item) => {
+              const isUsed = selected.some((s) => s.id === item.id);
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.disabled = isUsed || locked;
+              btn.className = `btn-agent px-3.5 py-2.5 rounded-xl border font-bold text-sm sm:text-base ${
+                isUsed
+                  ? "bg-slate-900/40 border-slate-800 text-slate-600 cursor-not-allowed"
+                  : "bg-slate-800 hover:bg-slate-700 border-slate-600 text-white"
+              }`;
+              btn.textContent = item.text;
+              btn.addEventListener("click", () => {
+                if (locked || isUsed) return;
+                selected.push(item);
+                drawZones();
+              });
+              poolZone.appendChild(btn);
+            });
+          }
+
+          drawZones();
+
+          $("s5-reset").addEventListener("click", () => {
+            if (locked) return;
+            selected.length = 0;
+            drawZones();
+          });
+
+          $("s5-tts").addEventListener("click", () => {
+            const txt = selected.map((s) => s.text).join("");
+            if (!txt) showToast("請先放入詞塊再朗讀喔！", "warn");
+            else speakText(txt);
+          });
+
+          $("s5-attack").addEventListener("click", () => {
+            if (locked) return;
+            if (selected.length < q.chunks.length) {
+              showToast("請把所有詞塊都排進去再發動攻擊！", "warn");
+              return;
+            }
+            locked = true;
+            const userSentence = selected.map((s) => s.text).join("");
+            const targetSentence = q.chunks.join("");
+            const fb = $("s5-feedback");
+            fb.classList.remove("hidden");
+
+            if (userSentence === targetSentence) {
+              stageScore += 5;
+              state.combo++;
+              bossHp = Math.max(0, bossHp - 25);
+              updateStageHUD();
+              $("boss-card").classList.add("boss-hit");
+              $("boss-hp-text").textContent = `${bossHp}%`;
+              $("boss-hp-bar").style.width = `${bossHp}%`;
+              showToast("精準重組！對 BOSS 造成 25% 傷害！", "success");
+              speakText(targetSentence);
+
+              fb.innerHTML = `
+                <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/60 space-y-3">
+                  <div class="text-sm font-black text-emerald-300">✓ 攻擊命中！完整原句：${targetSentence}</div>
+                  <button id="s5-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">繼續追擊 →</button>
+                </div>
+              `;
+            } else {
+              logWrongItem({
+                id: q.id,
+                mode: "choice",
+                stageName: "句型鍊金術",
+                label: `句型重組：${q.chunks[0]}...`,
+                prompt: `請選出語序完全正確的課文句子：`,
+                options: [targetSentence, userSentence],
+                answer: targetSentence,
+                explanation: q.hint
+              });
+              showToast("語序不太順暢，攻擊被 BOSS 擋下了！", "error");
+              handleWrongAnswer(q.hint);
+
+              fb.innerHTML = `
+                <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-500 space-y-3">
+                  <div class="text-sm font-black text-rose-300">✕ 語序有誤！正確句子應為：</div>
+                  <p class="text-sm text-white font-bold">${targetSentence}</p>
+                  <p class="text-xs text-rose-200">${q.hint}</p>
+                  <button id="s5-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm">下一回合 →</button>
+                </div>
+              `;
+            }
+
+            $("s5-next").addEventListener("click", () => {
+              idx++;
+              if (idx < questions.length) renderQ();
+              else finishStage("s5", stageScore);
+            });
+          });
+        } else {
+          // 關聯詞填空模式
+          const shuffledOpts = arrangeBalancedOptions(q.options, conjPositions[conjIdx++]);
+
+          $("stage-body").innerHTML = `
+            <div class="space-y-5">
+              ${bossHeaderHtml}
+              <div class="p-5 sm:p-6 rounded-2xl bg-slate-900/90 border border-slate-700 space-y-3">
+                <p class="text-base sm:text-xl font-black text-white leading-relaxed">${q.prompt}</p>
+                <button id="s5-tts" type="button" class="btn-agent px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-300">🔊 聽完整句語氣</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="s5-opts">
+                ${shuffledOpts.map((opt, i) => `
+                  <button type="button" data-i="${i}" class="s5-opt btn-agent py-4 px-5 rounded-xl bg-slate-800 hover:bg-purple-950/60 border border-slate-600 hover:border-purple-400 text-lg font-black text-white">
+                    ${opt.text}
+                  </button>
+                `).join("")}
+              </div>
+
+              <div id="s5-feedback" class="hidden"></div>
+            </div>
+          `;
+
+          $("s5-tts").addEventListener("click", () => speakText(q.speechText));
+
+          const optBtns = Array.from(document.querySelectorAll(".s5-opt"));
+          optBtns.forEach((btn, i) => {
+            btn.addEventListener("click", () => {
+              if (locked) return;
+              locked = true;
+              const chosen = shuffledOpts[i];
+              const correctOpt = shuffledOpts.find((o) => o.correct);
+              const fb = $("s5-feedback");
+              fb.classList.remove("hidden");
+
+              optBtns.forEach((b, j) => {
+                b.disabled = true;
+                if (shuffledOpts[j].correct) b.classList.add("border-emerald-400", "bg-emerald-950/60");
+              });
+
+              if (chosen.correct) {
+                stageScore += 5;
+                state.combo++;
+                bossHp = Math.max(0, bossHp - 25);
+                updateStageHUD();
+                $("boss-card").classList.add("boss-hit");
+                $("boss-hp-text").textContent = `${bossHp}%`;
+                $("boss-hp-bar").style.width = `${bossHp}%`;
+                showToast("會心一擊！關聯詞運用精準！", "success");
+                speakText(q.speechText);
+
+                fb.innerHTML = `
+                  <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/60 space-y-3">
+                    <div class="text-sm font-bold text-emerald-200">✓ 正確答案「${correctOpt.text}」！${q.hint}</div>
+                    <button id="s5-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">${idx === questions.length - 1 ? "擊敗 BOSS・領取金鑰 🏆" : "下一回合 →"}</button>
+                  </div>
+                `;
+              } else {
+                btn.classList.add("border-rose-500", "bg-rose-950/60", "animate-shake");
+                logWrongItem({
+                  id: q.id,
+                  mode: "choice",
+                  stageName: "句型鍊金術",
+                  label: `關聯詞：${correctOpt.text}`,
+                  prompt: q.prompt,
+                  options: q.options.map((o) => o.text),
+                  answer: correctOpt.text,
+                  explanation: q.hint
+                });
+                showToast(`答錯了！應填入「${correctOpt.text}」`, "error");
+                handleWrongAnswer(q.hint);
+
+                fb.innerHTML = `
+                  <div class="p-4 rounded-xl bg-rose-950/60 border border-rose-500 space-y-3">
+                    <div class="text-sm font-bold text-rose-200">✕ 應填入「${correctOpt.text}」。${q.hint}</div>
+                    <button id="s5-next" type="button" class="btn-agent w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm">${idx === questions.length - 1 ? "完成 BOSS 戰 →" : "下一回合 →"}</button>
+                  </div>
+                `;
+              }
+
+              $("s5-next").addEventListener("click", () => {
+                idx++;
+                if (idx < questions.length) renderQ();
+                else finishStage("s5", stageScore);
+              });
+            });
+          });
+        }
+      }
+
+      renderQ();
+    }
+
+    // =========================================================================
+    // 特務特訓室（錯題清零機制：支援手寫重練與選擇題重練）
+    // =========================================================================
+    function runRemedial() {
+      if (state.wrongItems.length === 0) {
+        renderReport();
+        return;
+      }
+
+      const queue = [...state.wrongItems];
+      showView("view-remedial");
+
+      function renderNext() {
+        $("remedial-counter").textContent = `剩餘 ${queue.length} 題`;
+        if (queue.length === 0) {
+          showToast("特訓完成！所有錯題已清零！", "success");
+          renderReport();
+          return;
+        }
+
+        const item = queue[0];
+        const area = $("remedial-question-area");
+
+        if (item.mode === "handwrite") {
+          area.innerHTML = `
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-rose-500/40 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-black">來自：${item.stageName}（手寫特訓）</span>
+                <span class="text-xs text-slate-400">寫對即可消滅此錯題</span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white leading-relaxed">${item.prompt}</p>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-5 pt-2">
+                <div id="rem-pad-mount"></div>
+                <div class="flex flex-col gap-3 w-full max-w-[230px]">
+                  <p class="text-xs text-amber-300 bg-amber-950/50 border border-amber-500/40 p-2.5 rounded-xl">${item.explanation}</p>
+                  <button id="rem-submit" type="button" class="btn-agent w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black">✓ 檢查手寫答案</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const pad = createHandwritingPad($("rem-pad-mount"), { size: 220 });
+          const btn = $("rem-submit");
+          btn.addEventListener("click", async () => {
+            if (pad.getStrokes().length === 0) {
+              showToast("請先在田字格內寫字喔！", "warn");
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = "🔍 辨識中...";
+            const { isCorrect, recognizedChar } = await evaluateHandwriting(pad, item.answer);
+            if (isCorrect) {
+              pad.setBorderState("success");
+              showToast(`特訓通過！成功寫出「${item.answer}」！`, "success");
+              queue.shift();
+              setTimeout(renderNext, 650);
+            } else {
+              pad.setBorderState("error");
+              showToast(`辨識為「${recognizedChar}」，請再工整寫一次「${item.answer}」！`, "error");
+              pad.clear();
+              btn.disabled = false;
+              btn.textContent = "✓ 檢查手寫答案";
+            }
+          });
+        } else {
+          const opts = shuffleArray(item.options || [item.answer]);
+          area.innerHTML = `
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-rose-500/40 space-y-4">
+              <span class="inline-block px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-black">來自：${item.stageName}</span>
+              <p class="text-base sm:text-lg font-bold text-white leading-relaxed">${item.prompt}</p>
+              <div class="grid grid-cols-1 gap-2.5" id="rem-opts">
+                ${opts.map((opt) => `
+                  <button type="button" class="rem-opt btn-agent text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm sm:text-base font-bold text-white">${opt}</button>
+                `).join("")}
+              </div>
+              <div id="rem-tip" class="hidden p-3 rounded-xl bg-amber-950/60 border border-amber-500/50 text-xs text-amber-200">${item.explanation}</div>
+            </div>
+          `;
+
+          area.querySelectorAll(".rem-opt").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (btn.textContent.trim() === item.answer) {
+                btn.classList.add("border-emerald-400", "bg-emerald-950/70");
+                showToast("答對了！錯題成功清零！", "success");
+                queue.shift();
+                setTimeout(renderNext, 550);
+              } else {
+                btn.classList.add("border-rose-500", "bg-rose-950/60", "animate-shake");
+                $("rem-tip").classList.remove("hidden");
+                showToast("還不對喔！看看提示再選一次！", "error");
+              }
+            });
+          });
+        }
+      }
+
+      renderNext();
+    }
+
+    // =========================================================================
+    // 結算報告與雲端成績回傳
+    // =========================================================================
+    function renderReport() {
+      stopGlobalTimer();
+      showView("view-report");
+
+      const total = state.scores.s1 + state.scores.s2 + state.scores.s3 + state.scores.s4 + state.scores.s5;
+      let stars = "★☆☆";
+      let rank = "B 級見習文字特務";
+      if (total >= 90) { stars = "★★★"; rank = "S 級傳奇文字特務"; }
+      else if (total >= 75) { stars = "★★☆"; rank = "A 級菁英文字特務"; }
+
+      $("report-rank-title").textContent = rank;
+      $("report-student-info").textContent = `${state.className}班 ${state.seatNo}號 ${state.studentName}`;
+      $("report-total-score").textContent = total;
+      $("report-stars").textContent = stars;
+      $("report-duration").textContent = formatTime(state.durationSec);
+      $("report-timestamp").textContent = new Date().toLocaleString("zh-TW");
+      $("report-verify-code").textContent = `L7-${state.seatNo}${total}-${String(state.durationSec).padStart(3, "0")}`;
+
+      const barsEl = $("report-bars");
+      barsEl.innerHTML = STAGE_META.map((meta) => {
+        const sc = state.scores[meta.key];
+        const pct = Math.round((sc / meta.maxScore) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">${meta.name}</span>
+              <span class="font-mono text-cyan-300">${sc} / ${meta.maxScore}</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-700" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const wrongEl = $("report-wrong-list");
+      if (state.wrongItems.length === 0) {
+        wrongEl.textContent = "太強了！全對零失誤！";
+        wrongEl.className = "text-xs text-emerald-300 font-bold";
+      } else {
+        wrongEl.textContent = state.wrongItems.map((w) => w.label).join("、");
+        wrongEl.className = "text-xs text-rose-300 leading-relaxed max-h-24 overflow-y-auto";
+      }
+
+      const uploadBtn = $("btn-upload-cloud");
+      if (!state.gasUrl) {
+        $("upload-hint-text").textContent = "老師尚未設定雲端回傳網址，請直接截圖上方「截圖交作業專用卡」回傳給老師喔！";
+        uploadBtn.disabled = true;
+        uploadBtn.classList.add("opacity-50", "cursor-not-allowed");
+      } else {
+        $("upload-hint-text").textContent = "點擊右側按鈕，將本次複習成績與錯題分析傳回老師的雲端試算表。";
+        uploadBtn.disabled = false;
+        uploadBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+    }
+
+    async function uploadScoreToCloud() {
+      if (state.uploaded || !state.gasUrl) return;
+      const btn = $("btn-upload-cloud");
+      btn.disabled = true;
+      btn.textContent = "📡 正在傳送成績至雲端...";
+
+      const total = state.scores.s1 + state.scores.s2 + state.scores.s3 + state.scores.s4 + state.scores.s5;
+      const stars = total >= 90 ? 3 : total >= 75 ? 2 : 1;
+      const payload = {
+        className: state.className,
+        seatNo: state.seatNo,
+        studentName: state.studentName,
+        totalScore: total,
+        stars,
+        durationSec: state.durationSec,
+        scores: state.scores,
+        wrongItems: state.wrongItems.map((w) => w.label)
+      };
+
+      try {
+        await fetch(state.gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        state.uploaded = true;
+        btn.textContent = "✓ 成績已成功傳回老師雲端！";
+        btn.classList.add("opacity-75", "cursor-not-allowed");
+        showToast("成績已傳送至老師的雲端試算表！", "success");
+      } catch (err) {
+        console.error("Cloud upload failed:", err);
+        btn.disabled = false;
+        btn.textContent = "重試上傳成績給老師";
+        showToast("網路連線不穩，請再試一次或直接截圖交作業！", "error");
+      }
+    }
+
+    // =========================================================================
+    // 系統初始化與事件綁定
+    // =========================================================================
+    function updateCloudStatusUI() {
+      const statusText = $("cloud-status-text");
+      if (state.gasUrl) {
+        statusText.textContent = "已連線老師雲端試算表 ✓";
+        statusText.className = "font-bold text-emerald-400";
+      } else {
+        statusText.textContent = "尚未設定（完成後可截圖交作業）";
+        statusText.className = "font-bold text-amber-400";
+      }
+    }
+
+    function initApp() {
+      // 1. 動態產生 1 ~ 35 號座號選單
+      const seatSelect = $("input-seat");
+      seatSelect.innerHTML = `<option value="">請選擇座號</option>`;
+      for (let i = 1; i <= 35; i++) {
+        const opt = document.createElement("option");
+        const val = String(i).padStart(2, "0");
+        opt.value = val;
+        opt.textContent = `${val} 號`;
+        seatSelect.appendChild(opt);
+      }
+
+      // 2. 讀取雲端 API 網址（優先順序：網址 ?api= > localStorage > DEFAULT_GAS_URL）
+      const params = new URLSearchParams(window.location.search);
+      const urlApi = params.get("api");
+      const savedApi = localStorage.getItem("mandarin_l7_gas_url");
+      state.gasUrl = (urlApi || savedApi || DEFAULT_GAS_URL || "").trim();
+      $("input-gas-url").value = state.gasUrl;
+      updateCloudStatusUI();
+
+      // 3. 報到登入表單
+      $("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cls = $("input-class").value.trim();
+        const seat = $("input-seat").value;
+        const name = $("input-name").value.trim();
+        if (!cls || !seat || !name) {
+          showToast("請完整填寫班級、座號與姓名喔！", "warn");
+          return;
+        }
+        state.className = cls;
+        state.seatNo = seat;
+        state.studentName = name;
+        $("header-agent-badge").textContent = `${cls}班 ${seat}號 ${name}`;
+        $("header-status").classList.remove("hidden");
+        $("header-status").classList.add("flex");
+        startGlobalTimer();
+        renderMap();
+        showView("view-map");
+        showToast(`歡迎報到，特務 ${name}！開始破解 5 道關卡吧！`, "success");
+      });
+
+      // 4. 返回地圖按鈕
+      $("btn-back-to-map").addEventListener("click", () => {
+        renderMap();
+        showView("view-map");
+      });
+
+      // 5. 進入最終寶箱（特訓室或結算）
+      $("btn-enter-final").addEventListener("click", () => {
+        if (state.wrongItems.length > 0) runRemedial();
+        else renderReport();
+      });
+
+      // 6. 愛心復活彈窗
+      $("btn-confirm-revive").addEventListener("click", () => {
+        state.hearts = 3;
+        updateStageHUD();
+        $("modal-revive").classList.add("hidden");
+        showToast("已恢復 3 顆愛心，繼續加油！", "success");
+      });
+
+      // 7. 老師設定彈窗
+      $("btn-open-teacher-settings").addEventListener("click", () => {
+        $("input-gas-url").value = state.gasUrl;
+        $("modal-teacher").classList.remove("hidden");
+      });
+      $("btn-close-teacher").addEventListener("click", () => {
+        $("modal-teacher").classList.add("hidden");
+      });
+      $("btn-save-gas").addEventListener("click", () => {
+        state.gasUrl = $("input-gas-url").value.trim();
+        localStorage.setItem("mandarin_l7_gas_url", state.gasUrl);
+        updateCloudStatusUI();
+        $("modal-teacher").classList.add("hidden");
+        showToast(state.gasUrl ? "已儲存雲端回傳網址！" : "已清除雲端網址。", "success");
+      });
+      $("btn-copy-gas-code").addEventListener("click", () => {
+        copyTextFallback($("gas-code-preview").textContent);
+      });
+      $("btn-copy-share-link").addEventListener("click", () => {
+        const api = $("input-gas-url").value.trim();
+        if (!api) {
+          showToast("請先貼上 Google Apps Script 網址再產生分享連結！", "warn");
+          return;
+        }
+        const base = window.location.origin + window.location.pathname;
+        copyTextFallback(`${base}?api=${encodeURIComponent(api)}`);
+      });
+
+      // 8. 雲端上傳與重新挑戰
+      $("btn-upload-cloud").addEventListener("click", uploadScoreToCloud);
+      $("btn-restart-game").addEventListener("click", () => {
+        state.scores = { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0 };
+        state.completedStages = { s1: false, s2: false, s3: false, s4: false, s5: false };
+        state.wrongItems = [];
+        state.uploaded = false;
+        startGlobalTimer();
+        renderMap();
+        showView("view-map");
+        showToast("已重置任務進度，展開新一輪特訓！", "info");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
